@@ -19,6 +19,7 @@ import {
 import { useTranslations } from "next-intl";
 import { Input } from "@/app/uikit/form/Input/Input";
 import { Button } from "@/app/uikit/form/Button/Button";
+import { ButtonLink } from "@/app/uikit/navigation/ButtonLink/ButtonLink";
 import { isAxiosError } from "axios";
 import { toast } from "react-toastify";
 import { FormField } from "@/app/uikit/form/FormField/FormField";
@@ -64,8 +65,6 @@ export const SignUp = () => {
       handleError(e);
     }
   };
-
-  const onSignIn = () => router.push(ROUTES.signin);
 
   return (
     <form className={styles.signUpForm} onSubmit={handleSubmit(onSubmit)}>
@@ -158,14 +157,9 @@ export const SignUp = () => {
           <Button type="submit" appearance="primary" disabled={isSubmitting}>
             {t("common.createAccount")}
           </Button>
-          <Button
-            type="button"
-            appearance="secondary"
-            onClick={onSignIn}
-            disabled={isSubmitting}
-          >
+          <ButtonLink href={ROUTES.signin} appearance="secondary">
             {t("signUp.haveAccount")}
-          </Button>
+          </ButtonLink>
         </div>
       </div>
     </form>

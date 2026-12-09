@@ -1,0 +1,32 @@
+.default {
+  display: inline-block;
+  text-align: center;
+  font-size: var(--font-m);
+  padding: var(--padding-s) var(--padding-m);
+  border-radius: var(--radius-m);
+  transition:
+    color var(--transition-hover),
+    background-color var(--transition-hover);
+}
+
+.primary {
+  background: var(--primary);
+  color: var(--text-on-color);
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--primary-hover);
+    }
+  }
+}
+
+.secondary {
+  background: var(--button-secondary);
+  color: var(--text-secondary);
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--button-secondary-hover);
+    }
+  }
+}

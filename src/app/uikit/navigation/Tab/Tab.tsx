@@ -38,7 +38,7 @@ export const Tab = ({ label, count, isActive, onClick, dataCy }: TabProps) => {
   return (
     <Button
       ref={tabRef}
-      appearance="ghost"
+      appearance="minimal"
       className={isActive ? styles.tabActive : styles.tab}
       onClick={onClick}
       data-cy={dataCy}

@@ -28,7 +28,6 @@ export const SidebarSkeleton = () => {
         ))}
       </div>
       <TipSkeleton
-        withIcon
         title={t("dailyTip.title")}
         text={tips[new Date().getDay()]}
       />

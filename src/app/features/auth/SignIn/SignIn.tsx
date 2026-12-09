@@ -16,6 +16,7 @@ import { useTranslations } from "next-intl";
 import { ErrorMessage } from "@/app/uikit/form/ErrorMessage/ErrorMessage";
 import { Input } from "@/app/uikit/form/Input/Input";
 import { Button } from "@/app/uikit/form/Button/Button";
+import { ButtonLink } from "@/app/uikit/navigation/ButtonLink/ButtonLink";
 import { toast } from "react-toastify";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -33,8 +34,6 @@ export const SignIn = () => {
     formState: { errors, isSubmitting },
     handleSubmit,
   } = useForm<SignInData>();
-
-  const goToSignUp = () => router.push(ROUTES.signup);
 
   const onSubmit = async (data: SignInData) => {
     try {
@@ -70,7 +69,7 @@ export const SignIn = () => {
             maxLength: emailValidationMax(t),
             pattern: emailValidationPattern(t),
           })}
-          type="text"
+          type="email"
           appearance="primary"
           placeholder={t("common.email")}
           autoComplete="username"
@@ -118,14 +117,9 @@ export const SignIn = () => {
         <span>{t("common.or")}</span>
         <div className={styles.line} />
       </div>
-      <Button
-        type="button"
-        appearance="secondary"
-        onClick={goToSignUp}
-        disabled={isSubmitting}
-      >
+      <ButtonLink href={ROUTES.signup} appearance="secondary">
         {t("common.createAccount")}
-      </Button>
+      </ButtonLink>
     </form>
   );
 };

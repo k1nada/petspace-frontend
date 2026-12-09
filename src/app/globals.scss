@@ -4,7 +4,6 @@
   --bg-page: #f2f2f2;
   --bg-input: #f5f4f3;
   --bg-card: #ffffff;
-  --bg-primary: #f2e4d2;
 
   --bg-nested: #f0efec;
   --bg-nested-hover: #e6e5e4;
@@ -19,7 +18,7 @@
   --primary: #b07d58;
   --primary-hover: #9c6a48;
 
-  --chat-bubble-own: #f6ece0;
+  --chat-bubble-own: #ead7c3;
   --chat-bubble-own-text: #1a1a1a;
   --chat-bubble-own-meta: #6e5440;
   --chat-bubble-other: #f0efec;
@@ -104,10 +103,6 @@
   --font-2xl: 24px;
   --font-3xl: 28px;
 
-  --font-sans:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
-    sans-serif;
-
   --transition-fast: 0.2s ease;
   --transition-base: 0.3s ease;
   --transition-hover: 250ms ease-in-out;
@@ -115,6 +110,7 @@
   --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.06);
   --shadow-header: 0 2px 4px rgba(0, 0, 0, 0.08);
   --shadow-dropdown: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-menu: 0 4px 16px rgba(0, 0, 0, 0.12);
   --shadow-popover: 0 4px 20px rgba(0, 0, 0, 0.25);
   --shadow-auth-card: 0 10px 25px rgba(0, 0, 0, 0.1);
   --shadow-drawer: 2px 0 8px rgba(0, 0, 0, 0.15);
@@ -126,7 +122,7 @@
   --photo-nav-bg: rgba(36, 36, 36, 0.8);
   --photo-nav-bg-hover: rgba(54, 54, 56, 0.8);
   --photo-viewer-bg: #000000;
-  --photo-viewer-shade: rgba(0, 0, 0, 0.75);
+  --photo-viewer-shade: rgba(0, 0, 0, 0.85);
 }
 
 @media (max-width: $tablet) {
@@ -174,7 +170,6 @@
   --bg-card: #242424;
   --bg-page: #1a1a1c;
   --bg-input: #2e2e30;
-  --bg-primary: #40301f;
 
   --bg-nested: #2c2c2e;
   --bg-nested-hover: #363638;
@@ -185,9 +180,9 @@
   --primary: #b07d58;
   --primary-hover: #c49070;
 
-  --chat-bubble-own: #9c6a48;
+  --chat-bubble-own: #b07d58;
   --chat-bubble-own-text: #ffffff;
-  --chat-bubble-own-meta: #ffffff;
+  --chat-bubble-own-meta: rgba(255, 255, 255, 0.75);
   --chat-bubble-other: #2e2e30;
   --chat-bubble-other-text: #f5f5f5;
   --chat-bubble-other-meta: #c0bebb;
@@ -246,8 +241,6 @@ body {
   box-sizing: border-box;
   margin: 0;
   background: var(--bg-page);
-  justify-content: center;
-  align-items: center;
   min-height: 100vh;
   min-height: 100dvh;
   padding-top: var(--header-offset);

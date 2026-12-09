@@ -38,7 +38,6 @@ export const Avatar = ({
           alt={t("common.avatar")}
           className={styles.image}
           sizes={`${size}px`}
-          unoptimized
         />
       ) : (
         <div className={styles.placeholder}>
