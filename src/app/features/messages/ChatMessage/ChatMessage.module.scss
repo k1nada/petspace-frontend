@@ -73,7 +73,7 @@ $joined-radius: 4px;
 
 .meta {
   margin-left: auto;
-  font-size: 11px;
+  font-size: var(--font-s);
   line-height: 1.4;
   white-space: nowrap;
   color: var(--chat-bubble-other-meta);
@@ -117,8 +117,33 @@ $joined-radius: 4px;
 }
 
 .postAuthor {
-  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: var(--gap-s);
+  min-width: 0;
   color: inherit;
+}
+
+.postAuthorInfo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.postAuthorName {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.postDate {
+  font-size: var(--font-s);
+  color: var(--chat-bubble-other-meta);
+}
+
+.message.own .postDate {
+  color: var(--chat-bubble-own-meta);
 }
 
 .postImage {

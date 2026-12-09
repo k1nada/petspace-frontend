@@ -1,27 +1,25 @@
 "use client";
 
 import styles from "./not-found.module.scss";
-import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/app/uikit/form/Button/Button";
+import { ButtonLink } from "@/app/uikit/navigation/ButtonLink/ButtonLink";
 import { Header } from "@/app/components/Header/Header";
 import { ROUTES } from "@/routes/routes";
 import { useTranslations } from "next-intl";
 
 const NotFound = () => {
   const t = useTranslations();
-  const router = useRouter();
 
   return (
     <div className={styles.page}>
       <Header />
       <main className={styles.content}>
         <div className={styles.container}>
-          <h2 className={styles.title}>404</h2>
+          <h1 className={styles.title}>404</h1>
           <p className={styles.text}>{t("notFound.text")}</p>
           <p className={styles.description}>{t("notFound.description")}</p>
-          <Button appearance="primary" onClick={() => router.push(ROUTES.feed)}>
+          <ButtonLink href={ROUTES.feed} appearance="primary">
             {t("notFound.goBack")}
-          </Button>
+          </ButtonLink>
         </div>
       </main>
     </div>

@@ -77,7 +77,7 @@
   font-size: var(--font-m);
   color: var(--text-on-color);
 
-  background: rgba(0, 0, 0, 0.85);
+  background: var(--photo-viewer-shade);
   padding: var(--padding-xs) var(--padding-m);
   border-radius: var(--radius-l);
   line-height: 1;

@@ -1,10 +1,15 @@
 import "./globals.scss";
-import type { Viewport } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 import { getLocale } from "next-intl/server";
 import { ThemeSync } from "@/app/components/ThemeSync/ThemeSync";
 
 const geist = Geist({ subsets: ["latin"] });
+
+export const metadata: Metadata = {
+  title: "Petspace",
+  description: "A social network for dogs.",
+};
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -23,7 +28,7 @@ export default async function RootLayout({
     <html lang={locale} suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="icon" href="/favicon.ico?v=11" sizes="any" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
         <script
           dangerouslySetInnerHTML={{
             __html: `

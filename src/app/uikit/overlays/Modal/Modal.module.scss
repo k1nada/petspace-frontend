@@ -11,7 +11,7 @@
   cursor: default;
 }
 
-.modal {
+:where(.modal) {
   position: relative;
   background: var(--bg-card);
   width: 500px;
@@ -30,7 +30,7 @@
     padding-left: max(var(--padding-s), env(safe-area-inset-left));
   }
 
-  .modal {
+  :where(.modal) {
     box-sizing: border-box;
     width: 100%;
     max-width: 100%;

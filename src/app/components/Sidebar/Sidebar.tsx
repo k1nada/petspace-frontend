@@ -100,7 +100,7 @@ export const Sidebar = () => {
               </NavLink>
             </div>
             <div className={styles.tip}>
-              <Tip title={t("dailyTip.title")} text={tip} withIcon />
+              <Tip title={t("dailyTip.title")} text={tip} />
             </div>
           </nav>
         </>

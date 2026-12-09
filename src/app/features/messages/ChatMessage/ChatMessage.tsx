@@ -2,13 +2,17 @@
 
 import cn from "classnames";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import styles from "./ChatMessage.module.scss";
 import { SharedPhoto, SharedPost } from "@/types";
 import { Link } from "@/app/uikit/navigation/Link/Link";
 import { Button } from "@/app/uikit/form/Button/Button";
+import { Avatar } from "@/app/uikit/user/Avatar/Avatar";
 import { ROUTES } from "@/routes/routes";
 import { getPhotoUrl } from "@/utils/photo";
+import { formatDate } from "@/utils/dateFormatters";
+
+const AUTHOR_AVATAR_SIZE = 32;
 
 interface ChatMessageProps {
   text: string;
@@ -36,10 +40,17 @@ export const ChatMessage = ({
   onOpenPhoto,
 }: ChatMessageProps) => {
   const t = useTranslations();
+  const locale = useLocale();
+
+  const shared = photo ?? post;
+  const authorName = shared ? shared.user.name || shared.user.username : "";
 
   let meta: string | null = null;
-  if (status === "sending") meta = t("chat.sending");
-  else if (isGroupEnd && status !== "failed") meta = time;
+  if (status === "sending") {
+    meta = t("chat.sending");
+  } else if (isGroupEnd && status !== "failed") {
+    meta = time;
+  }
 
   return (
     <li
@@ -52,57 +63,54 @@ export const ChatMessage = ({
       })}
     >
       <div className={styles.content}>
-        <div
-          className={cn(styles.bubble, { [styles.postBubble]: post || photo })}
-        >
-          {photo && (
+        <div className={cn(styles.bubble, { [styles.postBubble]: shared })}>
+          {shared ? (
             <div className={styles.postCard}>
               <Link
-                href={ROUTES.profile(photo.user.username)}
+                href={ROUTES.profile(shared.user.username)}
                 className={styles.postAuthor}
               >
-                {photo.user.name || photo.user.username}
+                <Avatar src={shared.user.avatar} size={AUTHOR_AVATAR_SIZE} />
+                <span className={styles.postAuthorInfo}>
+                  <span className={styles.postAuthorName}>{authorName}</span>
+                  <span className={styles.postDate}>
+                    {formatDate(shared.createdAt, locale)}
+                  </span>
+                </span>
               </Link>
-              <button
-                type="button"
-                className={cn(styles.postImage, styles.photoButton)}
-                onClick={onOpenPhoto}
-              >
-                <Image
-                  src={getPhotoUrl(photo)}
-                  alt={t("photoGallery.photoAlt", {
-                    name: photo.user.name || photo.user.username,
-                  })}
-                  fill
-                  sizes="240px"
-                />
-              </button>
-            </div>
-          )}
-          {!photo && post && (
-            <div className={styles.postCard}>
-              <Link
-                href={ROUTES.profile(post.user.username)}
-                className={styles.postAuthor}
-              >
-                {post.user.name || post.user.username}
-              </Link>
-              {post.image && (
-                <div className={styles.postImage}>
+
+              {photo ? (
+                <button
+                  type="button"
+                  className={cn(styles.postImage, styles.photoButton)}
+                  onClick={onOpenPhoto}
+                >
                   <Image
-                    src={post.image}
-                    alt={t("post.image")}
+                    src={getPhotoUrl(photo)}
+                    alt={t("photoGallery.photoAlt", { name: authorName })}
                     fill
                     sizes="240px"
                   />
-                </div>
-              )}
-              {post.content && (
-                <span className={styles.postContent}>{post.content}</span>
+                </button>
+              ) : (
+                <>
+                  {post?.image && (
+                    <div className={styles.postImage}>
+                      <Image
+                        src={post.image}
+                        alt={t("post.image")}
+                        fill
+                        sizes="240px"
+                      />
+                    </div>
+                  )}
+                  {post?.content && (
+                    <span className={styles.postContent}>{post.content}</span>
+                  )}
+                </>
               )}
             </div>
-          )}
-          {!photo && !post && (
+          ) : (
             <span className={styles.text}>
               {text || t("chat.deletedContent")}
             </span>

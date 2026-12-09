@@ -300,12 +300,13 @@ export const ProfileBanner = ({ bannerInfo }: ProfileBannerProps) => {
                   </div>
                 )}
                 {hasMoreInfo && (
-                  <div
+                  <button
+                    type="button"
                     className={styles.moreInfo}
                     onClick={() => setIsInfoOpen(true)}
                   >
                     {t("profileBanner.info")}
-                  </div>
+                  </button>
                 )}
               </div>
             )}

@@ -12,7 +12,6 @@ interface SearchBarProps {
   placeholder?: string;
   value?: string;
   onChange?: (value: string) => void;
-  className?: string;
   fullWidth?: boolean;
   disabled?: boolean;
   autoFocus?: boolean;
@@ -22,7 +21,6 @@ export const SearchBar = ({
   placeholder,
   value: valueProp,
   onChange,
-  className,
   fullWidth,
   disabled,
   autoFocus,
@@ -42,13 +40,7 @@ export const SearchBar = ({
   };
 
   return (
-    <search
-      className={cn(
-        styles.wrapper,
-        { [styles.fullWidth]: fullWidth },
-        className,
-      )}
-    >
+    <search className={cn(styles.wrapper, { [styles.fullWidth]: fullWidth })}>
       <FaSearch className={styles.icon} />
       <Input
         type="search"

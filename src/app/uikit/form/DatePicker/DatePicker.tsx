@@ -10,19 +10,15 @@ import { pl, enUS } from "react-day-picker/locale";
 import { useLocale, useTranslations } from "next-intl";
 import { CalendarDropdown } from "../CalendarDropdown/CalendarDropdown";
 
+const FROM_YEAR = 2000;
+
 interface DatePickerProps {
   value: string | Date | Dayjs | undefined;
   onChange: (date: Dayjs | undefined) => void;
-  fromYear?: number;
   disabled?: boolean;
 }
 
-export const DatePicker = ({
-  value,
-  onChange,
-  fromYear = 2000,
-  disabled,
-}: DatePickerProps) => {
+export const DatePicker = ({ value, onChange, disabled }: DatePickerProps) => {
   const t = useTranslations();
   const [isOpen, setIsOpen] = useState(false);
   const localeCode = useLocale();
@@ -58,7 +54,7 @@ export const DatePicker = ({
             }}
             captionLayout="dropdown"
             hideNavigation
-            fromYear={fromYear}
+            fromYear={FROM_YEAR}
             toYear={new Date().getFullYear()}
             disabled={{ after: new Date() }}
             locale={isPolish ? pl : enUS}

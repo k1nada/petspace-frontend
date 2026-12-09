@@ -7,10 +7,16 @@ import { toast } from "react-toastify";
 import { PhotoModal } from "@/app/features/photos/PhotoModal/PhotoModal";
 import { ConfirmModal } from "@/app/uikit/overlays/ConfirmModal/ConfirmModal";
 import { useAuthStore } from "@/app/hooks/auth/useAuthStore";
+import { useLike } from "@/app/hooks/shared/useLike";
+import { useResolvedRepost } from "@/app/hooks/photos/useResolvedRepost";
+import { usePhotoCommentsStore } from "@/app/hooks/photos/usePhotoCommentsStore";
+import { likePhoto } from "@/services/api/likes";
 import { repostPhoto } from "@/services/api/post";
 import { getPhotoUrl } from "@/utils/photo";
 import { Post as PostType, SharedPhoto } from "@/types";
 import { PostHeader } from "../PostHeader/PostHeader";
+import { PostStats } from "../PostStats/PostStats";
+import { SharePostModal } from "../SharePostModal/SharePostModal";
 import styles from "../Post/Post.module.scss";
 
 interface PhotoRepostProps {
@@ -25,6 +31,27 @@ export const PhotoRepost = ({ post, photo, onRefresh }: PhotoRepostProps) => {
   const currentUser = useAuthStore((state) => state.currentUser);
   const [isPhotoOpen, setIsPhotoOpen] = useState(false);
   const [isUndoOpen, setIsUndoOpen] = useState(false);
+  const [isShareOpen, setIsShareOpen] = useState(false);
+  const loadedComments = usePhotoCommentsStore(
+    (state) => state.commentsByPhotoId[photo.id],
+  );
+
+  const { liked, displayCount, likeLoading, toggleLike } = useLike({
+    initialLiked: photo.liked,
+    initialCount: photo.likesCount,
+    onLike: likePhoto,
+    id: photo.id,
+  });
+
+  const {
+    reposted,
+    displayCount: repostCount,
+    repostLoading,
+    repostToWall,
+  } = useResolvedRepost({ photo });
+
+  const isPhotoOwner = currentUser?.username === photo.user.username;
+  const commentCount = loadedComments?.length ?? photo.commentsCount ?? 0;
 
   const isRepostOwner = currentUser?.username === post.repostedBy?.username;
   const author = {
@@ -35,7 +62,9 @@ export const PhotoRepost = ({ post, photo, onRefresh }: PhotoRepostProps) => {
 
   const undoRepost = async () => {
     try {
-      await repostPhoto(photo.id);
+      if (reposted) {
+        await repostPhoto(photo.id);
+      }
       setIsUndoOpen(false);
       onRefresh();
     } catch {
@@ -75,11 +104,38 @@ export const PhotoRepost = ({ post, photo, onRefresh }: PhotoRepostProps) => {
         </button>
       </div>
 
+      <PostStats
+        liked={liked}
+        likeCount={displayCount}
+        likeLoading={likeLoading}
+        onToggleLike={toggleLike}
+        commentCount={commentCount}
+        onToggleComments={() => setIsPhotoOpen(true)}
+        reposted={reposted}
+        repostCount={repostCount}
+        onOpenShare={() => setIsShareOpen(true)}
+      />
+
       <PhotoModal
         photo={isPhotoOpen ? photo : null}
         author={author}
         onClose={() => setIsPhotoOpen(false)}
-        enableRepost
+        likeState={{ liked, displayCount, likeLoading, onToggle: toggleLike }}
+        repostState={{
+          reposted,
+          count: repostCount,
+          loading: repostLoading,
+          onToggle: () => setIsShareOpen(true),
+        }}
+      />
+
+      <SharePostModal
+        isOpen={isShareOpen}
+        photoId={photo.id}
+        isOwner={isPhotoOwner}
+        isReposted={reposted}
+        onClose={() => setIsShareOpen(false)}
+        onShareToWall={repostToWall}
       />
 
       <ConfirmModal

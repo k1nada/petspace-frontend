@@ -38,8 +38,13 @@
 }
 
 .publishButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
   height: var(--control-height);
+  padding-top: 0;
+  padding-bottom: 0;
 }
 
 .imagePreviewWrapper {
