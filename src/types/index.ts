@@ -21,7 +21,7 @@ export interface User {
   achievements?: Achievements;
 }
 
-export interface Interests {
+interface Interests {
   favoriteToys?: string;
   favoriteTreats?: string;
   favoriteActivities?: string;
@@ -38,7 +38,6 @@ export interface Friend {
   breed?: string;
   isOnline?: boolean;
   lastSeen?: string;
-  friendsCount?: number;
 }
 
 export interface FriendRequest {
@@ -79,7 +78,6 @@ export interface Achievements {
 
 export interface BannerInfo extends User {
   postwallId?: string;
-  posts?: Post[];
 }
 
 export interface Photo {
@@ -90,6 +88,7 @@ export interface Photo {
   liked: boolean;
   repostsCount?: number;
   reposted?: boolean;
+  commentsCount?: number;
   comments?: Comment[];
 }
 
@@ -132,7 +131,6 @@ export interface Comment {
   id: string;
   user: User;
   content: string;
-  image?: string;
   likesCount: number;
   liked: boolean;
   parent?: string | null;
@@ -247,7 +245,7 @@ export type NotificationType =
   | "friendRequest"
   | "achievement";
 
-export interface NotificationUser {
+interface NotificationUser {
   name: string;
   username: string;
   avatar?: string;

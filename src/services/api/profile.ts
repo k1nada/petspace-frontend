@@ -10,8 +10,11 @@ interface UpdateProfileData {
   breed: string;
 }
 
-export const updateProfile = (username: string, data: UpdateProfileData) => {
-  return api.put(`/user/${username}`, data);
+export const updateProfile = async (
+  username: string,
+  data: UpdateProfileData,
+): Promise<void> => {
+  await api.put(`/user/${username}`, data);
 };
 
 interface UpdateInterestsData {

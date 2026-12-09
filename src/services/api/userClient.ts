@@ -12,8 +12,8 @@ export const getUserPhotos = async (username: string): Promise<Photo[]> => {
 };
 
 export const searchUsers = async (query: string): Promise<User[]> => {
-  const { data } = await api.get<User[]>(
-    `/users/search?query=${encodeURIComponent(query)}`,
-  );
+  const { data } = await api.get<User[]>("/users/search", {
+    params: { query },
+  });
   return data;
 };
