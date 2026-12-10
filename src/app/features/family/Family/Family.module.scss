@@ -83,7 +83,7 @@
   }
 
   .dogName {
-    font-size: 18px;
+    font-size: var(--font-l);
     font-weight: 700;
     color: var(--text-primary);
   }
