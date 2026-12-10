@@ -26,14 +26,14 @@
 }
 
 .name {
-  font-size: 14px;
+  font-size: var(--font-m);
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .breed {
   margin-top: calc(var(--gap-xs) * -1);
-  font-size: 12px;
+  font-size: var(--font-s);
   color: var(--text-secondary);
 }
 

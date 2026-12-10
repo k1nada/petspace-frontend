@@ -36,14 +36,14 @@
 
 .title {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--font-m);
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .text {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--font-m);
   line-height: 1.45;
   color: var(--text-secondary);
 }

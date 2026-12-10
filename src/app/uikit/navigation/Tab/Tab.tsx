@@ -16,22 +16,8 @@ export const Tab = ({ label, count, isActive, onClick, dataCy }: TabProps) => {
   const tabRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const tab = tabRef.current;
-    const list = tab?.parentElement;
-    if (!isActive || !tab || !list) return;
-
-    const tabRect = tab.getBoundingClientRect();
-    const listRect = list.getBoundingClientRect();
-    const padding = parseFloat(getComputedStyle(list).paddingLeft);
-    const visibleLeft = listRect.left + padding;
-    const visibleRight = listRect.right - padding;
-
-    if (tabRect.left < visibleLeft) {
-      list.scrollLeft -= visibleLeft - tabRect.left;
-    }
-
-    if (tabRect.right > visibleRight) {
-      list.scrollLeft += tabRect.right - visibleRight;
+    if (isActive) {
+      tabRef.current?.scrollIntoView({ block: "nearest", inline: "center" });
     }
   }, [isActive]);
 
