@@ -3,33 +3,32 @@
 .page {
   display: flex;
   flex-direction: column;
-  height: calc(100vh - 60px);
-  height: calc(100dvh - 60px);
+  min-height: calc(100vh - 60px);
+  min-height: calc(100dvh - 60px);
 }
 
 .content {
   flex: 1;
-  min-height: 0;
   display: flex;
   justify-content: center;
   align-items: center;
-  overflow-y: auto;
+  padding: var(--padding-m) 0;
 }
 
 @media (max-width: $tablet-landscape) {
   .content {
-    padding: 0 var(--padding-l);
+    padding: var(--padding-m) var(--padding-l);
   }
 }
 
 @media (max-width: $tablet) {
   .content {
-    padding: 0 var(--padding-m);
+    padding: var(--padding-m);
   }
 }
 
 @media (max-width: $phone) {
   .content {
-    padding: 0 var(--padding-s);
+    padding: var(--padding-m) var(--padding-s);
   }
 }

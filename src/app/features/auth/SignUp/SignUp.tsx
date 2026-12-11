@@ -89,6 +89,7 @@ export const SignUp = () => {
             id="name"
             type="text"
             appearance="primary"
+            placeholder={t("signUp.namePlaceholder")}
             autoComplete="off"
             disabled={isSubmitting}
           />
@@ -110,6 +111,7 @@ export const SignUp = () => {
             id="username"
             type="text"
             appearance="primary"
+            placeholder={t("signUp.usernamePlaceholder")}
             disabled={isSubmitting}
           />
         </FormField>
@@ -128,6 +130,7 @@ export const SignUp = () => {
             id="email"
             type="email"
             appearance="primary"
+            placeholder={t("signUp.emailPlaceholder")}
             autoComplete="username"
             disabled={isSubmitting}
           />
@@ -136,6 +139,7 @@ export const SignUp = () => {
         <FormField
           id="password"
           label={t("common.password")}
+          hint={t("signUp.passwordHint")}
           error={errors.password?.message}
         >
           <Input
@@ -148,6 +152,7 @@ export const SignUp = () => {
             id="password"
             type="password"
             appearance="primary"
+            placeholder={t("signUp.passwordPlaceholder")}
             autoComplete="new-password"
             disabled={isSubmitting}
           />

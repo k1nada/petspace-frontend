@@ -50,6 +50,12 @@
   z-index: var(--z-dropdown);
 }
 
+.empty {
+  padding: var(--padding-s);
+  color: var(--text-placeholder);
+  font-size: var(--font-m);
+}
+
 .option {
   padding: var(--padding-s);
   cursor: pointer;

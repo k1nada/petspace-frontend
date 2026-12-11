@@ -34,7 +34,7 @@
     "createAccount": "Utwórz konto",
     "editProfile": "Edytuj profil",
     "remove": "Usuń",
-    "cannotUndo": "Tej operacji nie można cofnąć."
+    "cannotUndo": "Tego już nie wykopiesz z powrotem"
   },
   "fields": {
     "birthday": "Urodziny:",
@@ -57,11 +57,18 @@
     "USERNAME_ALREADY_EXISTS": "Ta nazwa użytkownika jest już zajęta",
     "INVALID_CREDENTIALS": "Nieprawidłowy e-mail lub hasło",
     "PHOTO_LIMIT_REACHED": "Osiągnięto limit 300 zdjęć. Usuń kilka zdjęć, aby dodać nowe.",
-    "FILE_TOO_LARGE": "Zdjęcie jest większe niż 5 MB"
+    "FILE_TOO_LARGE": "Zdjęcie jest większe niż 5 MB",
+    "DOG_PHOTO_REJECTED": "Węszyliśmy, ale na jednym ze zdjęć nie ma psa. Spróbuj wyraźniejszego.",
+    "ML_SERVICE_BUSY": "Inny szczeniak jest właśnie w drodze. Spróbuj za minutę.",
+    "ML_SERVICE_TIMEOUT": "Szczeniak szedł zbyt długo. Spróbuj ponownie.",
+    "ML_SERVICE_ERROR": "Maszyna do szczeniąt teraz drzemie. Spróbuj później.",
+    "UNSUPPORTED_PHOTO_FORMAT": "Użyj zdjęcia JPG, PNG lub WEBP",
+    "PUPPY_IMAGE_BLOCKED": "Ten szczeniak nie wyszedł. Spróbuj ponownie lub wybierz inne zdjęcia."
   },
   "placeholder": {
     "noneSelected": "Nie wybrano",
-    "chooseDate": "Wybierz datę"
+    "chooseDate": "Wybierz datę",
+    "nothingFound": "Nic nie znaleziono"
   },
   "signin": {
     "title": "Petspace",
@@ -72,9 +79,14 @@
     "title": "Rejestracja",
     "subtitle": "Wypełnij formularz, aby utworzyć konto",
     "name": "Nazwa wyświetlana",
-    "displayNameHint": "Tak zobaczą Cię inni",
+    "displayNameHint": "Tak pozna mnie sfora",
     "username": "Nazwa użytkownika",
-    "displayUsernameHint": "Twój @identyfikator",
+    "displayUsernameHint": "Mój unikalny @identyfikator",
+    "namePlaceholder": "np. Reks",
+    "usernamePlaceholder": "np. reks_beagle",
+    "emailPlaceholder": "moj.czlowiek@example.com",
+    "passwordPlaceholder": "Co najmniej 8 znaków",
+    "passwordHint": "8+ znaków, litera i cyfra",
     "haveAccount": "Masz już konto?"
   },
   "registrationSteps": {
@@ -86,7 +98,8 @@
     "subtitle": "Dołącz do sfory - pokaż kim jesteś"
   },
   "sidebar": {
-    "feed": "Aktualności"
+    "feed": "Aktualności",
+    "generations": "Przyszłe szczenięta"
   },
   "searchBar": {
     "search": "Szukaj",
@@ -105,8 +118,8 @@
     ]
   },
   "toasts": {
-    "saved": "Zmiany zostały zapisane pomyślnie",
-    "error": "Błąd",
+    "saved": "Zmiany zostały zapisane",
+    "error": "Nie udało się wykonać żądania. Spróbuj ponownie.",
     "commentPostError": "Nie udało się dodać komentarza",
     "commentSaveError": "Nie udało się zapisać komentarza",
     "commentDeleteError": "Nie udało się usunąć komentarza",
@@ -117,12 +130,12 @@
     "likeError": "Nie udało się zaktualizować polubienia"
   },
   "notFound": {
-    "text": "Ups! Jamnik poszedł kopać sobie norkę...",
+    "text": "Jamnik poszedł kopać sobie norkę...",
     "description": "Ta strona zaginęła gdzieś głęboko w ogrodzie.\nJamnik jej szuka, ale jak dotąd bez powodzenia.",
     "goBack": "Wróć"
   },
   "serverError": {
-    "text": "Ups! Ktoś przegryzł kabelki.",
+    "text": "Ktoś przegryzł kabelki.",
     "description": "Coś się zepsuło po naszej stronie.\nSfora już węszy, żeby to naprawić.",
     "tryAgain": "Spróbuj ponownie",
     "goBack": "Wróć"
@@ -167,8 +180,8 @@
   "avatarEdit": {
     "open": "Otwórz zdjęcie",
     "change": "Zmień zdjęcie",
-    "modalTitle": "Prześlij nowe zdjęcie",
-    "modalDescription": "Pokaż sforze kim jesteś!",
+    "modalTitle": "Nowe zdjęcie",
+    "modalDescription": "Pokaż sforze swoją najlepszą stronę",
     "choosePhoto": "Kliknij, aby wybrać zdjęcie",
     "deleteModalTitle": "Usunąć to zdjęcie?"
   },
@@ -193,8 +206,8 @@
     "image": "Zdjęcie posta",
     "modalTitle": "Usunąć ten post?",
     "undoRepost": "Cofnij udostępnienie",
-    "undoRepostModalTitle": "Cofnąć udostępnienie?",
-    "undoRepostModalDescription": "Możesz udostępnić go ponownie później."
+    "undoRepostModalTitle": "Usunąć udostępnienie?",
+    "undoRepostModalDescription": "Możesz udostępnić go znowu w każdej chwili"
   },
   "sharePostModal": {
     "title": "Udostępnij post",
@@ -213,8 +226,8 @@
     "close": "Zamknij"
   },
   "signOut": {
-    "modalTitle": "Wyloguj się",
-    "modalDescription": "Już wychodzisz? {name} będzie tęsknić.",
+    "modalTitle": "Wylogować się?",
+    "modalDescription": "Już wychodzisz? {name} będzie tęsknić",
     "stay": "Zostań",
     "leave": "Wyjdź"
   },
@@ -245,8 +258,8 @@
     "counter": "{current} / {total}",
     "comments": "Komentarze",
     "close": "Zamknij",
-    "commentsTitle": "Jeszcze żadnych merdań ogonem...",
-    "commentsText": "Bądź pierwszy!",
+    "commentsTitle": "Jeszcze nikt nie zamerdał",
+    "commentsText": "Szczeknij pierwszy",
     "modalTitle": "Usunąć to zdjęcie?"
   },
   "photoUploadModal": {
@@ -280,11 +293,11 @@
   },
   "friendCard": {
     "modalTitle": "Usunąć {name} ze znajomych?",
-    "modalDescription": "Możesz ponownie dodać {name} później."
+    "modalDescription": "Zawsze możesz wysłać nowe zaproszenie do znajomych"
   },
   "followCard": {
-    "removeModalDescription": "{name} nie będzie już Cię obserwować.",
-    "unfollowModalDescription": "Możesz ponownie zacząć obserwować później.",
+    "removeModalDescription": "{name} przestanie Cię obserwować",
+    "unfollowModalDescription": "Zawsze możesz znów go wywęszyć",
     "followersCount": "{count, plural, one {# obserwujący} few {# obserwujących} many {# obserwujących} other {# obserwujących}}",
     "removeFollower": "Usuń obserwującego",
     "followBack": "Obserwuj również",
@@ -297,6 +310,9 @@
   },
   "feedTip": {
     "text": "Obserwuj więcej psów, aby Twój feed wypełnił się świeżymi spacerami i zabawami znajomych z okolicy!"
+  },
+  "generationsTip": {
+    "text": "Każdy szczeniak to tylko przypuszczenie, a nie obietnica. Prawdziwe szczenięta z jednego miotu często różnią się od siebie nawzajem i od obojga rodziców!"
   },
   "familyTip": {
     "text": "Uzupełnianie drzewa rodzinnego pomaga innym psom odnaleźć krewnych i dostrzec wspólne cechy między pokoleniami!"
@@ -311,25 +327,73 @@
     "addPuppy": "Dodaj szczeniaka",
     "removeParent": "Usuń rodzica",
     "removePuppy": "Usuń szczeniaka",
-    "modalTitle": "Usunąć {name} z drzewa rodzinnego?",
-    "addModalTitleParent": "Dodaj rodzica",
-    "addModalTitleChild": "Dodaj szczeniaka",
-    "addManually": "Dodaj ręcznie",
-    "alreadyOnPetspace": "Już jest na Petspace?",
-    "findProfile": "Znajdź profil",
-    "notOnPetspace": "Jeszcze nie ma go na Petspace?",
-    "searchPlaceholder": "Szukaj po imieniu lub nazwie użytkownika",
+    "modalTitle": "Usunąć {name} z rodziny?",
+    "searchPlaceholder": "Wywęsz po imieniu lub @nazwie",
     "noResults": "Nie znaleziono psów",
     "nameLabel": "Imię",
-    "namePlaceholder": "Hau! Jak mam na imię?",
     "breedLabel": "Rasa",
-    "generatePhoto": "Wygeneruj zdjęcie",
-    "generatePhotoComingSoon": "Generowanie zdjęć przez AI wkrótce!",
-    "add": "Dodaj",
+    "generatePhoto": "Połącz rodziców",
+    "photoLabel": "Zdjęcie",
     "addError": "Nie udało się dodać członka rodziny",
     "puppiesLimit": "Możesz dodać maksymalnie {count, plural, one {# szczeniaka} few {# szczeniaki} many {# szczeniaków} other {# szczeniaka}}",
     "showAll": "Pokaż wszystkie ({count})",
-    "about": "O drzewie genealogicznym"
+    "about": "O drzewie genealogicznym",
+    "looksLike": "Nasz nos mówi: {breeds}",
+    "mother": "Matka",
+    "father": "Ojciec",
+    "addPuppyTitle": "Dodaj szczeniaka",
+    "addParentTitle": "Dodaj rodzica",
+    "change": "Zmień",
+    "findPuppy": "Profil szczeniaka",
+    "findParent": "Profil rodzica",
+    "selected": "Wybrany",
+    "linkPuppy": "Dodaj szczeniaka",
+    "linkParent": "Dodaj rodzica",
+    "back": "Wstecz",
+    "welcomePup": "Dodaj szczeniaka",
+    "alreadyOnPetspace": "Już jest na Petspace?",
+    "notOnPetspace": "Nie ma na Petspace?",
+    "puppyNamePlaceholder": "Imię szczeniaka",
+    "puppyBreedPlaceholder": "Rasa szczeniaka",
+    "parentNamePlaceholder": "Imię rodzica",
+    "parentBreedPlaceholder": "Rasa rodzica",
+    "continue": "Dalej",
+    "breedNote": "Podpowiedziana na podstawie rodziców",
+    "photoNote": "Prześlij zdjęcie",
+    "photoNoteMix": "Prześlij lub połącz rodziców",
+    "mixing": "Łączymy: {name}...",
+    "addThemYourself": "Dodaj samodzielnie",
+    "findProfile": "Znajdź profil",
+    "otherParentPlaceholder": "Wywęsz po imieniu lub @nazwie",
+    "suggestionsTitle": "Twoi znajomi",
+    "skip": "Pomiń",
+    "addSecondParent": "Dodaj drugiego rodzica",
+    "addPhotoOf": "Dodaj zdjęcie: {name}",
+    "backToPhoto": "Wróć do zdjęcia",
+    "parentOne": "Rodzic",
+    "parentTwo": "Drugi rodzic",
+    "optionalParent": "Opcjonalnie",
+    "parentStepHint": "Kto jest drugim rodzicem? Nie wiesz? Możesz pominąć ten krok",
+    "mixTip": "Kto jest drugim rodzicem? Wybierz go, a pokażemy, jak może wyglądać szczeniak",
+    "mixingParents": "Łączymy rodziców...",
+    "photoNoteNoParent": "Do połączenia potrzebny drugi rodzic"
+  },
+  "generatePuppy": {
+    "title": "Po kim szczeniak będzie miał nosek?",
+    "pickPartner": "Wybierz partnera dla {name}",
+    "partner": "Partner",
+    "mom": "Mama",
+    "dad": "Tata",
+    "resemblance": "Po mamie {mom}%, po tacie {dad}%",
+    "generate": "Poznaj szczeniaka",
+    "generating": "Szczeniak już biegnie...",
+    "error": "Szczeniak się nie pojawił. Spróbuj później.",
+    "breedGuess": "{breed}, {percent}%",
+    "breedHint": "% to nasza pewność wśród ras, które znamy",
+    "breedUnknown": "Rasa niejasna, może to uroczy mieszaniec",
+    "result": "Wygenerowany szczeniak",
+    "anotherVariant": "Pokaż innego szczeniaka",
+    "usePhoto": "Biorę tego"
   },
   "contactList": {
     "emptyText": "Znajdź inne psy i zacznij rozmawiać!",
@@ -430,10 +494,25 @@
     "photos": {
       "title": "Zdjęcia",
       "description": "Zobacz zdjęcia @{username} na Petspace."
+    },
+    "generations": {
+      "title": "Przyszłe szczenięta",
+      "description": "Szczenięta wyobrażone ze zdjęć rodziców w Petspace."
     }
   },
   "dates": {
     "today": "Dzisiaj",
     "yesterday": "Wczoraj"
+  },
+  "generations": {
+    "title": "Przyszłe szczenięta",
+    "emptyTitle": "Jeszcze nie ma szczeniąt",
+    "emptyText": "Wygeneruj szczeniaka w drzewie rodzinnym, a będzie tu na ciebie czekał",
+    "loadError": "Nie udało się przynieść szczeniąt. Spróbuj później.",
+    "deleteError": "Nie udało się usunąć szczeniaka. Spróbuj ponownie.",
+    "deleteTitle": "Usunąć tego szczeniaka?",
+    "deleteDescription": "Zdjęcia rodziców i obraz szczeniaka znikną na zawsze. Jeśli szczeniak jest w drzewie rodzinnym, tam zostanie.",
+    "openFullSize": "Otwórz w pełnym rozmiarze",
+    "puppyAlt": "Wygenerowany szczeniak"
   }
 }

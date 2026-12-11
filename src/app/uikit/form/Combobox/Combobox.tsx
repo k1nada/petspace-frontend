@@ -5,6 +5,7 @@ import styles from "./Combobox.module.scss";
 import { useState } from "react";
 import cn from "classnames";
 import { FaAngleDown } from "react-icons/fa";
+import { useTranslations } from "next-intl";
 
 const MAX_VISIBLE_OPTIONS = 100;
 
@@ -23,6 +24,7 @@ export const Combobox = ({
   options,
   disabled,
 }: ComboboxProps) => {
+  const t = useTranslations();
   const [open, setOpen] = useState(false);
   const visibleOptions = open
     ? options
@@ -45,7 +47,6 @@ export const Combobox = ({
             onChange(e.target.value);
             setOpen(e.target.value.length > 0);
           }}
-          onFocus={() => setOpen(true)}
         />
         <FaAngleDown
           className={cn(styles.arrowIcon, { [styles.arrowDisabled]: disabled })}
@@ -67,6 +68,9 @@ export const Combobox = ({
               {o}
             </li>
           ))}
+          {visibleOptions.length === 0 && (
+            <li className={styles.empty}>{t("placeholder.nothingFound")}</li>
+          )}
         </ul>
       )}
     </div>

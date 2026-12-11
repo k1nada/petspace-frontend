@@ -1,3 +1,5 @@
+@use "@/app/styles/breakpoints" as *;
+
 .item {
   position: relative;
   display: flex;
@@ -62,13 +64,13 @@
 
 .message {
   color: var(--text-primary);
-  font-size: var(--font-base);
+  font-size: var(--font-m);
   overflow-wrap: anywhere;
 }
 
 .time {
   color: var(--text-secondary);
-  font-size: var(--font-m);
+  font-size: var(--font-s);
 }
 
 .unreadNotifications {
@@ -77,4 +79,14 @@
   height: 8px;
   border-radius: var(--radius-full);
   background: var(--primary);
+}
+
+@media (max-width: $tablet) {
+  .message {
+    font-size: var(--font-base);
+  }
+
+  .time {
+    font-size: var(--font-m);
+  }
 }

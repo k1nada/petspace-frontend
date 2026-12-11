@@ -12,8 +12,9 @@
   min-height: 0;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: safe center;
   overflow-y: auto;
+  scrollbar-gutter: stable both-edges;
 }
 
 @media (max-width: $tablet-landscape) {

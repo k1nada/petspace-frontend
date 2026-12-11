@@ -31,10 +31,10 @@
     "edit": "Edit",
     "email": "Email",
     "password": "Password",
-    "createAccount": "Create Account",
+    "createAccount": "Create account",
     "editProfile": "Edit profile",
     "remove": "Remove",
-    "cannotUndo": "This can't be undone."
+    "cannotUndo": "You won't be able to dig it back up"
   },
   "fields": {
     "birthday": "Birthday:",
@@ -54,27 +54,39 @@
   },
   "errors": {
     "EMAIL_ALREADY_EXISTS": "This email is already registered",
-    "USERNAME_ALREADY_EXISTS": "This username is already registered",
+    "USERNAME_ALREADY_EXISTS": "This username is already taken",
     "INVALID_CREDENTIALS": "Invalid email or password",
     "PHOTO_LIMIT_REACHED": "You've reached the 300 photo limit. Delete some photos to add new ones.",
-    "FILE_TOO_LARGE": "The photo is larger than 5 MB"
+    "FILE_TOO_LARGE": "The photo is larger than 5 MB",
+    "DOG_PHOTO_REJECTED": "We sniffed around but couldn't find a dog on one of the photos. Try a clearer one.",
+    "ML_SERVICE_BUSY": "Another puppy is on its way right now. Try again in a minute.",
+    "ML_SERVICE_TIMEOUT": "The puppy took too long to arrive. Try again.",
+    "ML_SERVICE_ERROR": "The puppy maker is napping right now. Try again later.",
+    "UNSUPPORTED_PHOTO_FORMAT": "Use a JPG, PNG or WEBP photo",
+    "PUPPY_IMAGE_BLOCKED": "This puppy didn't come out right. Try again or pick other photos."
   },
   "placeholder": {
     "noneSelected": "None selected",
-    "chooseDate": "Choose a date"
+    "chooseDate": "Choose a date",
+    "nothingFound": "Nothing found"
   },
   "signin": {
     "title": "Petspace",
     "subtitle": "Welcome back to the pack",
-    "submit": "Sign In"
+    "submit": "Sign in"
   },
   "signUp": {
-    "title": "Sign Up",
+    "title": "Sign up",
     "subtitle": "Fill out the form to create an account",
-    "name": "Display Name",
-    "displayNameHint": "How others will see you",
+    "name": "Display name",
+    "displayNameHint": "How the pack will know me",
     "username": "Username",
-    "displayUsernameHint": "Your unique @handle",
+    "displayUsernameHint": "My unique @handle",
+    "namePlaceholder": "e.g. Rex",
+    "usernamePlaceholder": "e.g. rex_the_beagle",
+    "emailPlaceholder": "my.human@example.com",
+    "passwordPlaceholder": "At least 8 characters",
+    "passwordHint": "8+ characters, a letter and a digit",
     "haveAccount": "Already have an account?"
   },
   "registrationSteps": {
@@ -86,7 +98,8 @@
     "subtitle": "Join the pack - show who you are"
   },
   "sidebar": {
-    "feed": "Feed"
+    "feed": "Feed",
+    "generations": "Future puppies"
   },
   "searchBar": {
     "search": "Search",
@@ -105,8 +118,8 @@
     ]
   },
   "toasts": {
-    "saved": "Changes saved successfully",
-    "error": "Error",
+    "saved": "Changes saved",
+    "error": "Couldn't complete the request. Try again.",
     "commentPostError": "Failed to post comment",
     "commentSaveError": "Failed to save comment",
     "commentDeleteError": "Failed to delete comment",
@@ -117,15 +130,15 @@
     "likeError": "Failed to update like"
   },
   "notFound": {
-    "text": "Oops! The dachshund went to dig a little burrow...",
+    "text": "The dachshund went to dig a little burrow...",
     "description": "This page got lost somewhere deep in the garden.\nThe dachshund is looking for it, but so far without success.",
-    "goBack": "Go Back"
+    "goBack": "Go back"
   },
   "serverError": {
-    "text": "Uh-oh! Someone chewed through the wires.",
+    "text": "Someone chewed through the wires.",
     "description": "Something broke on our end.\nThe pack is already sniffing around to fix it.",
-    "tryAgain": "Try Again",
-    "goBack": "Go Back"
+    "tryAgain": "Try again",
+    "goBack": "Go back"
   },
   "profileBanner": {
     "info": "More info",
@@ -167,8 +180,8 @@
   "avatarEdit": {
     "open": "Open photo",
     "change": "Change photo",
-    "modalTitle": "Upload new photo",
-    "modalDescription": "Show the pack who you are!",
+    "modalTitle": "New photo",
+    "modalDescription": "Show the pack your best side",
     "choosePhoto": "Click to choose a photo",
     "deleteModalTitle": "Delete this photo?"
   },
@@ -193,8 +206,8 @@
     "image": "Post image",
     "modalTitle": "Delete this post?",
     "undoRepost": "Undo repost",
-    "undoRepostModalTitle": "Undo this repost?",
-    "undoRepostModalDescription": "You can repost it again later."
+    "undoRepostModalTitle": "Remove this repost?",
+    "undoRepostModalDescription": "You can share it again anytime"
   },
   "sharePostModal": {
     "title": "Share post",
@@ -213,8 +226,8 @@
     "close": "Close"
   },
   "signOut": {
-    "modalTitle": "Sign out",
-    "modalDescription": "Already leaving? {name} will miss you.",
+    "modalTitle": "Sign out?",
+    "modalDescription": "Leaving already? {name} will miss you",
     "stay": "Stay",
     "leave": "Leave"
   },
@@ -245,8 +258,8 @@
     "counter": "{current} / {total}",
     "comments": "Comments",
     "close": "Close",
-    "commentsTitle": "No tail wags yet...",
-    "commentsText": "Be the first!",
+    "commentsTitle": "No tail wags yet",
+    "commentsText": "Be the first to bark",
     "modalTitle": "Delete this photo?"
   },
   "photoUploadModal": {
@@ -280,11 +293,11 @@
   },
   "friendCard": {
     "modalTitle": "Remove {name} from friends?",
-    "modalDescription": "You can add them again later."
+    "modalDescription": "You can always send them a new friend request"
   },
   "followCard": {
-    "removeModalDescription": "{name} will no longer follow you.",
-    "unfollowModalDescription": "You can follow them again later.",
+    "removeModalDescription": "{name} won't follow you anymore",
+    "unfollowModalDescription": "You can always sniff them out again",
     "followersCount": "{count, plural, one {# follower} other {# followers}}",
     "removeFollower": "Remove follower",
     "followBack": "Follow back",
@@ -297,6 +310,9 @@
   },
   "feedTip": {
     "text": "Follow more dogs to fill your feed with fresh sniffs, walks and zoomies from friends nearby!"
+  },
+  "generationsTip": {
+    "text": "Each puppy is a guess, not a promise. Real littermates often look quite different from each other and from both parents!"
   },
   "familyTip": {
     "text": "Building out your family tree helps other dogs spot relatives and see shared traits across generations!"
@@ -311,25 +327,73 @@
     "addPuppy": "Add puppy",
     "removeParent": "Delete parent",
     "removePuppy": "Delete puppy",
-    "modalTitle": "Delete {name} from the family tree?",
-    "addModalTitleParent": "Add a parent",
-    "addModalTitleChild": "Add a puppy",
-    "addManually": "Add manually",
-    "alreadyOnPetspace": "Already on Petspace?",
-    "findProfile": "Find profile",
-    "notOnPetspace": "Not on Petspace yet?",
-    "searchPlaceholder": "Search by name or username",
+    "modalTitle": "Remove {name} from the family?",
+    "searchPlaceholder": "Sniff out by name or @username",
     "noResults": "No dogs found",
     "nameLabel": "Name",
-    "namePlaceholder": "Woof! What's my name?",
     "breedLabel": "Breed",
-    "generatePhoto": "Generate photo",
-    "generatePhotoComingSoon": "AI photo generation is coming soon!",
-    "add": "Add",
+    "generatePhoto": "Mix parents",
+    "photoLabel": "Photo",
     "addError": "Failed to add family member",
     "puppiesLimit": "You can add up to {count, plural, one {# puppy} other {# puppies}}",
     "showAll": "Show all ({count})",
-    "about": "About family tree"
+    "about": "About family tree",
+    "looksLike": "Our nose says: {breeds}",
+    "mother": "Mother",
+    "father": "Father",
+    "addPuppyTitle": "Add a puppy",
+    "addParentTitle": "Add a parent",
+    "change": "Change",
+    "findPuppy": "Puppy's profile",
+    "findParent": "Parent's profile",
+    "selected": "Selected",
+    "linkPuppy": "Add puppy",
+    "linkParent": "Add parent",
+    "back": "Back",
+    "welcomePup": "Add puppy",
+    "alreadyOnPetspace": "Already on Petspace?",
+    "notOnPetspace": "Not on Petspace?",
+    "puppyNamePlaceholder": "Puppy's name",
+    "puppyBreedPlaceholder": "Puppy's breed",
+    "parentNamePlaceholder": "Parent's name",
+    "parentBreedPlaceholder": "Parent's breed",
+    "continue": "Continue",
+    "breedNote": "Suggested from the parents",
+    "photoNote": "Upload a photo",
+    "photoNoteMix": "Upload or mix the parents",
+    "mixing": "Mixing {name}...",
+    "addThemYourself": "Add them yourself",
+    "findProfile": "Find the profile",
+    "otherParentPlaceholder": "Sniff out by name or @username",
+    "suggestionsTitle": "Your friends",
+    "skip": "Skip",
+    "addSecondParent": "Add second parent",
+    "addPhotoOf": "Add photo of {name}",
+    "backToPhoto": "Back to photo",
+    "parentOne": "Parent",
+    "parentTwo": "Other parent",
+    "optionalParent": "Optional",
+    "parentStepHint": "Who's the other parent? Not sure? You can skip this",
+    "mixTip": "Who's the other parent? Pick them and we'll show what the pup might look like",
+    "mixingParents": "Mixing the parents...",
+    "photoNoteNoParent": "Mixing needs a second parent"
+  },
+  "generatePuppy": {
+    "title": "Whose nose will the puppy get?",
+    "pickPartner": "Pick a partner for {name}",
+    "partner": "Partner",
+    "mom": "Mom",
+    "dad": "Dad",
+    "resemblance": "Takes after mom {mom}%, dad {dad}%",
+    "generate": "Meet the puppy",
+    "generating": "The puppy is on its way...",
+    "error": "The puppy didn't show up. Try again later.",
+    "breedGuess": "{breed}, {percent}%",
+    "breedHint": "% is how sure we are among the breeds we know",
+    "breedUnknown": "Breed unclear, could be a lovely mix",
+    "result": "Generated puppy",
+    "anotherVariant": "Show another puppy",
+    "usePhoto": "I'll take this one"
   },
   "contactList": {
     "emptyText": "Find other dogs to start chatting!",
@@ -430,10 +494,25 @@
     "photos": {
       "title": "Photos",
       "description": "See @{username}'s photos on Petspace."
+    },
+    "generations": {
+      "title": "Future puppies",
+      "description": "Puppies imagined from their parents' photos on Petspace."
     }
   },
   "dates": {
     "today": "Today",
     "yesterday": "Yesterday"
+  },
+  "generations": {
+    "title": "Future puppies",
+    "emptyTitle": "No puppies yet",
+    "emptyText": "Generate a puppy in the family tree and it'll be waiting for you here",
+    "loadError": "Couldn't fetch your puppies. Try again later.",
+    "deleteError": "Couldn't delete this puppy. Try again.",
+    "deleteTitle": "Delete this puppy?",
+    "deleteDescription": "The parent photos and the puppy image will be gone for good. If the puppy is in your family tree, it stays there.",
+    "openFullSize": "Open full size",
+    "puppyAlt": "Generated puppy"
   }
 }

@@ -85,7 +85,7 @@
 
 .title {
   font-weight: 600;
-  font-size: var(--font-l);
+  font-size: var(--font-base);
   color: var(--text-primary);
 }
 
@@ -94,7 +94,7 @@
   background: transparent;
   padding: 0;
   color: var(--link);
-  font-size: var(--font-base);
+  font-size: var(--font-m);
   cursor: pointer;
 
   @media (hover: hover) {
@@ -118,8 +118,13 @@
     height: 44px;
   }
 
+  .title {
+    font-size: var(--font-l);
+  }
+
   .markAllRead {
     position: relative;
+    font-size: var(--font-base);
 
     @include touch-target;
   }
