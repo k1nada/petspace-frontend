@@ -34,6 +34,8 @@
   --border-field: var(--border-secondary);
   --border-field-hover: var(--border-secondary-hover);
 
+  --scrollbar-thumb: #968d85;
+
   --text-primary: #1a1a1a;
   --text-secondary: #686460;
   --text-counter: #4a4744;
@@ -190,6 +192,8 @@
   --border-secondary: #484850;
   --border-secondary-hover: #5a5a62;
 
+  --scrollbar-thumb: #444448;
+
   --border-divider: #333336;
   --border-card: #333336;
   --border-error: #e2694f;
@@ -280,10 +284,6 @@ ol {
 }
 
 *::-webkit-scrollbar-thumb {
-  background: var(--border-divider);
+  background: var(--scrollbar-thumb);
   border-radius: var(--radius-s);
-}
-
-*::-webkit-scrollbar-thumb:hover {
-  background: var(--text-secondary);
 }

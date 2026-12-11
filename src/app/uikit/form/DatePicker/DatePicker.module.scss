@@ -11,10 +11,25 @@
 
 .picker:global(.rdp-root) {
   --rdp-accent-color: var(--primary);
+  --rdp-selected-border: none;
 }
 
 .picker :global(.rdp-dropdowns) {
   width: 100%;
+}
+
+.picker :global(.rdp-selected) {
+  font-weight: normal;
+  font-size: inherit;
+}
+
+.picker :global(.rdp-selected .rdp-day_button) {
+  background: var(--primary);
+  color: var(--text-on-color);
+}
+
+.picker :global(.rdp-month_caption) {
+  font-weight: normal;
 }
 
 .dropdown {

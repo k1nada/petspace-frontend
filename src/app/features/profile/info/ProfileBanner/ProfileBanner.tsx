@@ -295,7 +295,7 @@ export const ProfileBanner = ({ bannerInfo }: ProfileBannerProps) => {
               <div className={styles.details}>
                 {bannerInfo.city && (
                   <div className={styles.city}>
-                    <FaMapMarkerAlt size={18} className={styles.icon} />
+                    <FaMapMarkerAlt size={14} className={styles.icon} />
                     {bannerInfo.city}
                   </div>
                 )}
