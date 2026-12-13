@@ -270,3 +270,24 @@ export interface StatusChangeEvent {
   isOnline: boolean;
   lastSeen: string | null;
 }
+
+export interface BreedGuess {
+  breed: string;
+  namePl: string | null;
+  // Confidence among the breeds in the ML service list, from 0 to 1
+  confidence: number;
+}
+
+export interface GenerationImage {
+  url: string;
+  breeds: BreedGuess[];
+}
+
+export interface Generation {
+  id: string;
+  mom: GenerationImage;
+  dad: GenerationImage;
+  puppy: GenerationImage;
+  momWeight: number;
+  createdAt: string;
+}

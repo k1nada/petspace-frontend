@@ -5,6 +5,7 @@ import api from "@/config/axios";
 import socket from "@/services/socket";
 import { getPendingRequests } from "@/services/api/friends";
 import { getConversations } from "@/services/api/conversations";
+import { getGenerations } from "@/services/api/generations";
 import { useFriendRequestsStore } from "@/app/hooks/friends/useFriendRequestsStore";
 import { useMessagesStore } from "@/app/hooks/messages/useMessagesStore";
 import { useSuggestedFriendsStore } from "@/app/hooks/friends/useSuggestedFriendsStore";
@@ -14,6 +15,7 @@ import { useChatMessagesStore } from "@/app/hooks/messages/useChatMessagesStore"
 import { useProfilePostsStore } from "@/app/hooks/profile/useProfilePostsStore";
 import { usePresenceStore } from "@/app/hooks/shared/usePresenceStore";
 import { usePhotoCommentsStore } from "@/app/hooks/photos/usePhotoCommentsStore";
+import { useGenerationsStore } from "@/app/hooks/generations/useGenerationsStore";
 import { ChatContact, FriendRequest, User } from "@/types";
 
 interface AuthStore {
@@ -61,6 +63,8 @@ export const useAuthStore = create<AuthStore>()(
           let conversations: ChatContact[] = [];
           try {
             conversations = await getConversations(user.username);
+            // Messages page opens without a skeleton on the first visit
+            useConversationsStore.getState().setConversations(conversations);
           } catch (error) {
             console.error(error);
           }
@@ -70,6 +74,13 @@ export const useAuthStore = create<AuthStore>()(
             totalUnread += conversation.unreadCount ?? 0;
           }
           useMessagesStore.getState().setUnreadMessagesCount(totalUnread);
+
+          try {
+            const generations = await getGenerations();
+            useGenerationsStore.getState().setGenerations(generations);
+          } catch (error) {
+            console.error(error);
+          }
         },
 
         signOut: () => {
@@ -85,6 +96,7 @@ export const useAuthStore = create<AuthStore>()(
           useProfilePostsStore.getState().reset();
           usePresenceStore.getState().reset();
           usePhotoCommentsStore.getState().reset();
+          useGenerationsStore.getState().reset();
         },
       };
     },

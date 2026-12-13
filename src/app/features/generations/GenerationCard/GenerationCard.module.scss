@@ -1,0 +1,86 @@
+@use "@/app/styles/breakpoints" as *;
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-s);
+  padding-bottom: var(--gap-l);
+  border-bottom: 1px solid var(--border-divider);
+}
+
+.images {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--gap-l);
+}
+
+.parent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-xs);
+  max-width: 120px;
+  text-align: center;
+}
+
+.image {
+  display: block;
+  border-radius: var(--radius-m);
+  object-fit: cover;
+}
+
+.label {
+  font-size: var(--font-m);
+  color: var(--text-secondary);
+}
+
+.breed {
+  font-size: var(--font-s);
+  color: var(--text-primary);
+}
+
+.puppyButton {
+  margin-left: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: zoom-in;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xs);
+  font-size: var(--font-m);
+  color: var(--text-primary);
+}
+
+.date {
+  font-size: var(--font-s);
+  color: var(--text-secondary);
+}
+
+.actions {
+  position: absolute;
+  right: 0;
+  bottom: var(--gap-l);
+}
+
+.fullSizeModal {
+  padding: 0;
+  width: min(512px, 90vw);
+}
+
+.fullSizeImage {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: $phone) {
+  .puppyButton {
+    margin-left: 0;
+  }
+}
