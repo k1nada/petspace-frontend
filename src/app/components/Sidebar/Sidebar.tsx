@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import cn from "classnames";
 import { BiSolidMessage } from "react-icons/bi";
-import { FaPaw, FaBone, FaDog, FaTree } from "react-icons/fa";
+import { FaPaw, FaBone, FaDog, FaTree, FaMagic } from "react-icons/fa";
 import { usePathname } from "@/i18n/navigation";
 import { PhotoIcon } from "@/app/uikit/brand/PhotoIcon/PhotoIcon";
 import { ROUTES } from "@/routes/routes";
@@ -97,6 +97,14 @@ export const Sidebar = () => {
               >
                 <FaTree size={20} />
                 {t("common.familyTree")}
+              </NavLink>
+              <NavLink
+                href={ROUTES.generations}
+                className={styles.link}
+                onClick={closeMobileMenu}
+              >
+                <FaMagic size={20} />
+                {t("sidebar.generations")}
               </NavLink>
             </div>
             <div className={styles.tip}>
