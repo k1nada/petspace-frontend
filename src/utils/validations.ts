@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 
-type Translator = ReturnType<typeof useTranslations>;
+export type Translator = ReturnType<typeof useTranslations>;
 
 export const passwordValidationMin = (t: Translator) => ({
   value: 8,
