@@ -3,14 +3,16 @@
 import styles from "./NotificationItem.module.scss";
 import { useLocale, useTranslations } from "next-intl";
 import cn from "classnames";
-import { FaHeart, FaPaw, FaTrophy, FaComment } from "react-icons/fa";
+import { FaPaw, FaTrophy } from "react-icons/fa";
 import { Avatar } from "@/app/uikit/user/Avatar/Avatar";
+import { DogNoseIcon } from "@/app/uikit/feedback/LikeButton/DogNoseIcon";
+import { PawCommentIcon } from "@/app/uikit/feedback/CommentButton/PawCommentIcon";
 import dayjs from "@/utils/dayjs";
 import { AppNotification, NotificationType } from "@/types";
 
 const NOTIFICATION_ICONS: Record<NotificationType, React.ReactNode> = {
-  like: <FaHeart />,
-  comment: <FaComment />,
+  like: <DogNoseIcon size={10} />,
+  comment: <PawCommentIcon size={10} />,
   friendRequest: <FaPaw />,
   achievement: <FaTrophy />,
 };

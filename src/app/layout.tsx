@@ -7,7 +7,10 @@ import { ThemeSync } from "@/app/components/ThemeSync/ThemeSync";
 const geist = Geist({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Petspace",
+  title: {
+    default: "Petspace",
+    template: "%s | Petspace",
+  },
   description: "A social network for dogs.",
 };
 

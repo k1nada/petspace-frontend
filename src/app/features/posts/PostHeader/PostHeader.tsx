@@ -5,7 +5,7 @@ import { Avatar } from "@/app/uikit/user/Avatar/Avatar";
 import { Link } from "@/app/uikit/navigation/Link/Link";
 import { Dropdown } from "@/app/uikit/overlays/Dropdown/Dropdown";
 import { MdDelete, MdEdit } from "react-icons/md";
-import { FaReply } from "react-icons/fa";
+import { TennisBallIcon } from "@/app/uikit/feedback/RepostButton/TennisBallIcon";
 import { useTranslations } from "next-intl";
 import { ROUTES } from "@/routes/routes";
 import { formatDate } from "@/utils/dateFormatters";
@@ -67,7 +67,7 @@ export const PostHeader = ({
         />
         {isCompact && (
           <span className={styles.repostBadge}>
-            <FaReply size={8} />
+            <TennisBallIcon size={8} />
           </span>
         )}
       </Link>
