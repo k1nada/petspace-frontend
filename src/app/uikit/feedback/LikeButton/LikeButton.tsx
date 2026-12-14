@@ -1,7 +1,7 @@
-import { FaHeart } from "react-icons/fa";
 import { Button } from "@/app/uikit/form/Button/Button";
 import cn from "classnames";
 import styles from "./LikeButton.module.scss";
+import { DogNoseIcon } from "./DogNoseIcon";
 
 interface LikeButtonProps {
   liked: boolean;
@@ -27,7 +27,7 @@ export const LikeButton = ({
       className={cn(className, styles.heart, { [styles.liked]: liked })}
       onClick={loading ? undefined : onToggle}
     >
-      <FaHeart size={16} />
+      <DogNoseIcon size={18} />
       {showCount && <span className={styles.count}>{displayCount}</span>}
     </Button>
   );

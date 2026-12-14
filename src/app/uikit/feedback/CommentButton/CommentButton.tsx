@@ -1,7 +1,7 @@
-import { FaComment } from "react-icons/fa";
 import { Button } from "@/app/uikit/form/Button/Button";
 import cn from "classnames";
 import styles from "./CommentButton.module.scss";
+import { PawCommentIcon } from "./PawCommentIcon";
 
 interface CommentButtonProps {
   count: number;
@@ -22,7 +22,7 @@ export const CommentButton = ({
       className={cn(className, styles.comment)}
       onClick={onClick}
     >
-      <FaComment size={16} />
+      <PawCommentIcon size={18} />
       {showCount && <span className={styles.count}>{count}</span>}
     </Button>
   );

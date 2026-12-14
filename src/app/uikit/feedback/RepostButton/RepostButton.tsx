@@ -1,7 +1,7 @@
-import { FaReply } from "react-icons/fa";
 import { Button } from "@/app/uikit/form/Button/Button";
 import cn from "classnames";
 import styles from "./RepostButton.module.scss";
+import { TennisBallIcon } from "./TennisBallIcon";
 
 interface RepostButtonProps {
   reposted: boolean;
@@ -27,7 +27,7 @@ export const RepostButton = ({
       onClick={onToggle}
       disabled={loading}
     >
-      <FaReply size={16} />
+      <TennisBallIcon size={18} />
       {showCount && <span className={styles.count}>{count}</span>}
     </Button>
   );
