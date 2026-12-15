@@ -22,7 +22,7 @@ export const ProfilePhotosSkeleton = () => {
         {Array.from({ length: SKELETON_PHOTOS_COUNT }, (_, i) => (
           <li
             key={i}
-            className={cn(styles.photo, {
+            className={cn(styles.photo, styles.photoSkeleton, {
               [styles.photoExtra]: i >= DESKTOP_PHOTOS_COUNT,
             })}
           >

@@ -6,7 +6,8 @@
   padding: var(--padding-m);
   border-radius: var(--radius-m);
   font-size: var(--font-m);
-  color: var(--text-secondary);
+  font-weight: 500;
+  color: var(--text-counter);
   transition:
     color var(--transition-hover),
     background-color var(--transition-hover);

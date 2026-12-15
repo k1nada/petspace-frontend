@@ -20,6 +20,13 @@
   flex-direction: column;
 }
 
+// The sidebar sits on the page background, so the shared hover color is too close to it
+@media (hover: hover) {
+  .list .link:hover {
+    background: var(--bg-nav-hover);
+  }
+}
+
 .skeletonLabel {
   flex: 1;
   min-width: 0;
