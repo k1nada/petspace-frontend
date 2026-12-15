@@ -7,12 +7,16 @@ import { useTranslations } from "next-intl";
 import { Post as PostType } from "@/types";
 import { EmptyState } from "@/app/uikit/feedback/EmptyState/EmptyState";
 import { Card } from "@/app/uikit/layout/Card/Card";
+import { Button } from "@/app/uikit/form/Button/Button";
 
 interface PostwallProps {
   posts: PostType[];
   onRefresh: () => void;
   emptyTitle?: string;
   emptyText?: string;
+  hasMore: boolean;
+  isLoadingMore: boolean;
+  onShowMore: () => void;
 }
 
 export const Postwall = ({
@@ -20,6 +24,9 @@ export const Postwall = ({
   onRefresh,
   emptyTitle,
   emptyText,
+  hasMore,
+  isLoadingMore,
+  onShowMore,
 }: PostwallProps) => {
   const t = useTranslations();
 
@@ -53,6 +60,16 @@ export const Postwall = ({
           title={emptyTitle ?? t("feed.title")}
           text={emptyText ?? t("feed.text")}
         />
+      )}
+      {hasMore && (
+        <Button
+          appearance="secondary"
+          className={styles.showMore}
+          onClick={onShowMore}
+          disabled={isLoadingMore}
+        >
+          {t("feed.showMore")}
+        </Button>
       )}
     </Card>
   );

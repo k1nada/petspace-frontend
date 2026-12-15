@@ -15,6 +15,11 @@
   border-top-width: 1px;
 }
 
+.showMore {
+  width: 100%;
+  margin-top: var(--gap-l);
+}
+
 @media (max-width: $phone) {
   .list {
     gap: var(--gap-m);
@@ -22,5 +27,9 @@
 
   .list > li + li {
     padding-top: var(--gap-m);
+  }
+
+  .showMore {
+    margin-top: var(--gap-m);
   }
 }

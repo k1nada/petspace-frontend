@@ -161,6 +161,11 @@ export interface Message {
   status?: "sending" | "failed";
 }
 
+export interface PostsPage {
+  posts: Post[];
+  hasMore: boolean;
+}
+
 export interface MessagesPage {
   messages: Message[];
   hasMore: boolean;
@@ -274,7 +279,6 @@ export interface StatusChangeEvent {
 export interface BreedGuess {
   breed: string;
   namePl: string | null;
-  // Confidence among the breeds in the ML service list, from 0 to 1
   confidence: number;
 }
 

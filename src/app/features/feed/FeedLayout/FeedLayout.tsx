@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import cn from "classnames";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { Tip } from "@/app/uikit/feedback/Tip/Tip";
 import { TipSkeleton } from "@/app/uikit/feedback/Tip/TipSkeleton";
@@ -17,13 +17,17 @@ import { useAuthStore } from "@/app/hooks/auth/useAuthStore";
 import { useFeedStore } from "@/app/hooks/feed/useFeedStore";
 import { useSuggestedFriendsStore } from "@/app/hooks/friends/useSuggestedFriendsStore";
 import { loadSuggestions } from "@/app/hooks/friends/useSuggestedFriends";
+import { POSTS_PAGE_SIZE, getRefreshLimit, getWallDate } from "@/utils/post";
 import styles from "./FeedLayout.module.scss";
 
 export const FeedLayout = () => {
   const t = useTranslations();
   const posts = useFeedStore((state) => state.posts);
   const postsLoaded = useFeedStore((state) => state.hasLoaded);
+  const hasMorePosts = useFeedStore((state) => state.hasMore);
   const setPosts = useFeedStore((state) => state.setPosts);
+  const addOlderPosts = useFeedStore((state) => state.addOlderPosts);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
   const suggestionsLoaded = useSuggestedFriendsStore(
     (state) => state.hasLoaded,
   );
@@ -43,17 +47,17 @@ export const FeedLayout = () => {
     let cancelled = false;
 
     Promise.all([
-      getFeed(currentUsername).catch(() => null),
+      getFeed(currentUsername, { limit: POSTS_PAGE_SIZE }).catch(() => null),
       needSuggestions
         ? loadSuggestions(currentUsername).catch(() => null)
         : null,
-    ]).then(([newPosts, newSuggestions]) => {
+    ]).then(([feedPage, newSuggestions]) => {
       if (cancelled) return;
-      if (newPosts) {
-        setPosts(newPosts);
+      if (feedPage) {
+        setPosts(feedPage.posts, feedPage.hasMore);
       } else {
         toast.error(t("toasts.error"));
-        if (!useFeedStore.getState().hasLoaded) setPosts([]);
+        if (!useFeedStore.getState().hasLoaded) setPosts([], false);
       }
 
       if (needSuggestions) setSuggestions(newSuggestions ?? []);
@@ -66,9 +70,22 @@ export const FeedLayout = () => {
 
   const refreshPosts = () => {
     if (!currentUsername) return;
-    getFeed(currentUsername)
-      .then(setPosts)
+    getFeed(currentUsername, { limit: getRefreshLimit(posts.length) })
+      .then((feedPage) => setPosts(feedPage.posts, feedPage.hasMore))
       .catch(() => toast.error(t("toasts.error")));
+  };
+
+  const showMorePosts = () => {
+    const lastPost = posts[posts.length - 1];
+    if (!currentUsername || !lastPost || isLoadingMore) return;
+    setIsLoadingMore(true);
+    getFeed(currentUsername, {
+      before: getWallDate(lastPost),
+      limit: POSTS_PAGE_SIZE,
+    })
+      .then((feedPage) => addOlderPosts(feedPage.posts, feedPage.hasMore))
+      .catch(() => toast.error(t("toasts.error")))
+      .finally(() => setIsLoadingMore(false));
   };
 
   if (!pageReady) {
@@ -100,6 +117,9 @@ export const FeedLayout = () => {
         <Postwall
           posts={posts}
           onRefresh={refreshPosts}
+          hasMore={hasMorePosts}
+          isLoadingMore={isLoadingMore}
+          onShowMore={showMorePosts}
           emptyTitle={t("feed.friendsEmptyTitle")}
           emptyText={t("feed.friendsEmptyText")}
         />
