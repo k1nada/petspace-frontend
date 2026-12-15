@@ -185,6 +185,7 @@
     "deleteModalTitle": "Delete this photo?"
   },
   "feed": {
+    "showMore": "Show more",
     "title": "No posts yet",
     "text": "Be the first to post something here!",
     "friendsEmptyTitle": "No news yet",

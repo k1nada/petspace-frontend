@@ -2,11 +2,12 @@
 
 import { useTranslations } from "next-intl";
 import { toast } from "react-toastify";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { getPosts } from "@/services/api/post";
 import { useAuthStore } from "@/app/hooks/auth/useAuthStore";
 import { useProfilePostsStore } from "@/app/hooks/profile/useProfilePostsStore";
 import { getRelationshipStatus } from "@/utils/friends";
+import { POSTS_PAGE_SIZE, getRefreshLimit, getWallDate } from "@/utils/post";
 import { BannerInfo, Post } from "@/types";
 import { Postwall } from "@/app/features/posts/Postwall/Postwall";
 import { ProfileFriends } from "../friends/ProfileFriends/ProfileFriends";
@@ -31,7 +32,10 @@ export const ProfileLayout = ({ bannerInfo }: ProfileLayoutProps) => {
   const storedPostwallId = useProfilePostsStore((state) => state.postwallId);
   const storedPosts = useProfilePostsStore((state) => state.posts);
   const hasLoaded = useProfilePostsStore((state) => state.hasLoaded);
+  const hasMorePosts = useProfilePostsStore((state) => state.hasMore);
   const setStoredPosts = useProfilePostsStore((state) => state.setPosts);
+  const addOlderPosts = useProfilePostsStore((state) => state.addOlderPosts);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
   const addStoredPost = useProfilePostsStore((state) => state.addPost);
 
   const postsLoading =
@@ -40,24 +44,37 @@ export const ProfileLayout = ({ bannerInfo }: ProfileLayoutProps) => {
 
   const refreshPosts = () => {
     if (!postwallId) return;
-    getPosts(postwallId)
-      .then((data) => setStoredPosts(postwallId, data))
+    getPosts(postwallId, { limit: getRefreshLimit(posts.length) })
+      .then((page) => setStoredPosts(postwallId, page.posts, page.hasMore))
       .catch(() => toast.error(t("toasts.error")));
+  };
+
+  const showMorePosts = () => {
+    const lastPost = posts[posts.length - 1];
+    if (!postwallId || !lastPost || isLoadingMore) return;
+    setIsLoadingMore(true);
+    getPosts(postwallId, {
+      before: getWallDate(lastPost),
+      limit: POSTS_PAGE_SIZE,
+    })
+      .then((page) => addOlderPosts(page.posts, page.hasMore))
+      .catch(() => toast.error(t("toasts.error")))
+      .finally(() => setIsLoadingMore(false));
   };
 
   useEffect(() => {
     if (!postwallId) return;
     let cancelled = false;
 
-    getPosts(postwallId)
-      .then((data) => {
-        if (!cancelled) setStoredPosts(postwallId, data);
+    getPosts(postwallId, { limit: POSTS_PAGE_SIZE })
+      .then((page) => {
+        if (!cancelled) setStoredPosts(postwallId, page.posts, page.hasMore);
       })
       .catch(() => {
         if (cancelled) return;
         toast.error(t("toasts.error"));
         if (useProfilePostsStore.getState().postwallId !== postwallId) {
-          setStoredPosts(postwallId, []);
+          setStoredPosts(postwallId, [], false);
         }
       });
 
@@ -93,7 +110,13 @@ export const ProfileLayout = ({ bannerInfo }: ProfileLayoutProps) => {
             onSuccess={addCreatedPost}
           />
         )}
-        <Postwall posts={posts} onRefresh={refreshPosts} />
+        <Postwall
+          posts={posts}
+          onRefresh={refreshPosts}
+          hasMore={hasMorePosts}
+          isLoadingMore={isLoadingMore}
+          onShowMore={showMorePosts}
+        />
       </div>
       <div className={styles.rightColumn}>
         <ProfilePhotos

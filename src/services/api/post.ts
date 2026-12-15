@@ -1,6 +1,11 @@
 import api from "@/config/axios";
 import { uploadPhoto } from "@/services/api/upload";
-import { Post, RepostResponse } from "@/types";
+import { PostsPage, Post, RepostResponse } from "@/types";
+
+interface PostsPageParams {
+  before?: string;
+  limit?: number;
+}
 
 export const createPost = async (
   content: string,
@@ -20,13 +25,23 @@ export const uploadPostPhoto = async (file: File): Promise<string> => {
   return photo.url;
 };
 
-export const getPosts = async (postwallId: string): Promise<Post[]> => {
-  const { data } = await api.get<Post[]>(`/posts/postwall/${postwallId}`);
+export const getPosts = async (
+  postwallId: string,
+  params: PostsPageParams = {},
+): Promise<PostsPage> => {
+  const { data } = await api.get<PostsPage>(`/posts/postwall/${postwallId}`, {
+    params,
+  });
   return data;
 };
 
-export const getFeed = async (username: string): Promise<Post[]> => {
-  const { data } = await api.get<Post[]>(`/posts/feed/${username}`);
+export const getFeed = async (
+  username: string,
+  params: PostsPageParams = {},
+): Promise<PostsPage> => {
+  const { data } = await api.get<PostsPage>(`/posts/feed/${username}`, {
+    params,
+  });
   return data;
 };
 
