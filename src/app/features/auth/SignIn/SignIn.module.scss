@@ -55,30 +55,21 @@
 }
 
 .password {
+  display: flex;
+  align-items: center;
   position: relative;
-  width: 100%;
 }
 
-.passwordInput {
-  padding-right: 2.5rem;
+.password .passwordInput {
+  padding-right: 40px;
   width: 100%;
-  box-sizing: border-box;
 }
 
 .passwordButton {
   position: absolute;
-  right: 1rem;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--text-placeholder);
+  right: var(--padding-s);
   display: flex;
-  align-items: center;
-}
-
-.icon {
   color: var(--text-placeholder);
-  display: flex;
-  align-items: center;
 }
 
 .formDivider {

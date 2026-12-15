@@ -86,7 +86,6 @@
     "usernamePlaceholder": "np. reks_beagle",
     "emailPlaceholder": "moj.czlowiek@example.com",
     "passwordPlaceholder": "Co najmniej 8 znaków",
-    "passwordHint": "8+ znaków, litera i cyfra",
     "haveAccount": "Masz już konto?"
   },
   "registrationSteps": {

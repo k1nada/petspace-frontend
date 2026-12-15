@@ -27,10 +27,13 @@ import { signUp } from "@/services/api/auth";
 import { reconnectSocket } from "@/services/socket";
 import { SignUpData } from "@/types";
 import { useAuthStore } from "@/app/hooks/auth/useAuthStore";
+import { useState } from "react";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
 
 export const SignUp = () => {
   const t = useTranslations();
   const router = useRouter();
+  const [showPassword, setShowPassword] = useState(false);
 
   const {
     register,
@@ -139,23 +142,32 @@ export const SignUp = () => {
         <FormField
           id="password"
           label={t("common.password")}
-          hint={t("signUp.passwordHint")}
           error={errors.password?.message}
         >
-          <Input
-            {...register("password", {
-              required: t(requiredValidation),
-              minLength: passwordValidationMin(t),
-              maxLength: passwordValidationMax(t),
-              pattern: passwordValidationPattern(t),
-            })}
-            id="password"
-            type="password"
-            appearance="primary"
-            placeholder={t("signUp.passwordPlaceholder")}
-            autoComplete="new-password"
-            disabled={isSubmitting}
-          />
+          <div className={styles.password}>
+            <Input
+              {...register("password", {
+                required: t(requiredValidation),
+                minLength: passwordValidationMin(t),
+                maxLength: passwordValidationMax(t),
+                pattern: passwordValidationPattern(t),
+              })}
+              id="password"
+              type={showPassword ? "text" : "password"}
+              appearance="primary"
+              className={styles.passwordInput}
+              placeholder={t("signUp.passwordPlaceholder")}
+              autoComplete="new-password"
+              disabled={isSubmitting}
+            />
+            <Button
+              appearance="ghost"
+              className={styles.passwordButton}
+              onClick={() => setShowPassword(!showPassword)}
+            >
+              {showPassword ? <FaEye size={16} /> : <FaEyeSlash size={16} />}
+            </Button>
+          </div>
         </FormField>
 
         <div className={styles.buttons}>
