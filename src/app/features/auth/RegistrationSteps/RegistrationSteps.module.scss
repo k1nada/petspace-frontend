@@ -18,6 +18,8 @@
 }
 
 .subtitle {
+  margin: 0;
+  padding: var(--padding-xs) 0;
   font-size: var(--font-m);
   color: var(--text-secondary);
 }

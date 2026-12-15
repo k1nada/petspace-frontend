@@ -1,65 +1,66 @@
 @use "@/app/styles/breakpoints" as *;
 
 :root {
-  --bg-page: #f2f2f2;
-  --bg-input: #f5f4f3;
+  --bg-page: #eeecea;
+  --bg-input: #f6f5f4;
   --bg-card: #ffffff;
 
-  --bg-nested: #f0efec;
-  --bg-nested-hover: #e6e5e4;
+  --bg-nested: #f6f5f4;
+  --bg-nested-hover: #e9e6e3;
   --bg-elevated: #ffffff;
 
-  --bg-search: #ececea;
-  --bg-search-hover: #e2e0dc;
+  --bg-search: #f1efed;
+  --bg-search-hover: #e9e6e3;
 
-  --bg-secondary: var(--bg-nested);
-  --bg-hover: var(--button-secondary-hover);
+  --bg-secondary: #f1efed;
+  --bg-hover: #e9e6e3;
+  --bg-nav-hover: rgba(30, 28, 27, 0.05);
 
-  --primary: #b07d58;
-  --primary-hover: #9c6a48;
+  --primary: #ba5a1c;
+  --primary-hover: #a14c15;
 
-  --chat-bubble-own: #ead7c3;
-  --chat-bubble-own-text: #1a1a1a;
-  --chat-bubble-own-meta: #6e5440;
-  --chat-bubble-other: #f0efec;
-  --chat-bubble-other-text: #1a1a1a;
-  --chat-bubble-other-meta: #686460;
+  --chat-bubble-own: #f6dfcc;
+  --chat-bubble-own-text: #1e1c1b;
+  --chat-bubble-own-meta: #7d3a0f;
+  --chat-bubble-other: #f1efed;
+  --chat-bubble-other-text: #1e1c1b;
+  --chat-bubble-other-meta: #645f5b;
 
-  --border-secondary: #c4beb8;
-  --border-secondary-hover: #a89f97;
+  --border-secondary: #d2cdc8;
+  --border-secondary-hover: #b0aaa5;
 
-  --border-divider: #e2dfdc;
-  --border-error: #d1503f;
-  --border-card: #e8e6e2;
+  --border-divider: #e3e0dd;
+  --border-error: #c62828;
+  --border-card: #e3e0dd;
   --border-field: var(--border-secondary);
   --border-field-hover: var(--border-secondary-hover);
 
-  --scrollbar-thumb: #968d85;
+  --scrollbar-thumb: #b0aaa5;
 
-  --text-primary: #1a1a1a;
-  --text-secondary: #686460;
-  --text-counter: #4a4744;
-  --text-tertiary: #706c67;
-  --text-placeholder: #787470;
+  --text-primary: #1e1c1b;
+  --text-secondary: #645f5b;
+  --text-counter: #4a4643;
+  --text-tertiary: #645f5b;
+  --text-placeholder: #645f5b;
   --text-error: #c62828;
   --text-liked: #c62828;
 
-  --link: #916444;
-  --link-hover: #c49070;
+  --link: #a14c15;
+  --link-hover: #7d3a0f;
 
   --color-online: #4caf50;
   --text-online: #2e7d32;
 
-  --button-secondary: #f5f4f3;
-  --button-secondary-hover: #eae8e6;
-  --button-tertiary: #dfdfdd;
-  --button-tertiary-hover: #d4d4d2;
-  --button-ghost-hover: #eceae8;
+  --button-secondary: #f1efed;
+  --button-secondary-hover: #e9e6e3;
+  --button-tertiary: #e3e0dd;
+  --button-tertiary-hover: #d2cdc8;
+  --button-ghost-hover: #f1efed;
 
-  --skeleton: #e9e9e7;
+  --skeleton: rgba(30, 28, 27, 0.07);
 
-  --icon-on-primary: #686460;
-  --icon-secondary: #8c8781;
+  --icon-on-primary: #645f5b;
+  --icon-secondary: #87817c;
   --icon-secondary-hover: var(--text-secondary);
   --text-on-color: #ffffff;
 
@@ -113,7 +114,7 @@
   --shadow-header: 0 2px 4px rgba(0, 0, 0, 0.08);
   --shadow-dropdown: 0 2px 8px rgba(0, 0, 0, 0.1);
   --shadow-menu: 0 4px 16px rgba(0, 0, 0, 0.12);
-  --shadow-popover: 0 4px 20px rgba(0, 0, 0, 0.25);
+  --shadow-popover: 0 4px 16px #0000001f;
   --shadow-auth-card: 0 10px 25px rgba(0, 0, 0, 0.1);
   --shadow-drawer: 2px 0 8px rgba(0, 0, 0, 0.15);
 
@@ -214,6 +215,9 @@
 
   --button-secondary: #2e2e30;
   --button-secondary-hover: #383838;
+  --bg-nav-hover: var(--button-secondary-hover);
+  --bg-secondary: #2c2c2e;
+  --bg-hover: #383838;
   --button-tertiary: #333335;
   --button-tertiary-hover: #3d3d40;
   --button-ghost-hover: #2c2c2e;

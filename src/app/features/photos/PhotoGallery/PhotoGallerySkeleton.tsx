@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import cn from "classnames";
 import { Skeleton, SkeletonText } from "@/app/uikit/feedback/Skeleton/Skeleton";
 import { SKELETON_ICON } from "@/app/uikit/feedback/Skeleton/skeletonSizes";
 import { Card } from "@/app/uikit/layout/Card/Card";
@@ -25,7 +26,10 @@ export const PhotoGallerySkeleton = () => {
 
       <ul className={gridStyles.gallery}>
         {Array.from({ length: SKELETON_PHOTOS_COUNT }, (_, i) => (
-          <li key={i} className={gridStyles.photo}>
+          <li
+            key={i}
+            className={cn(gridStyles.photo, gridStyles.photoSkeleton)}
+          >
             <Skeleton width="100%" height="100%" />
           </li>
         ))}
