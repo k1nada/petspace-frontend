@@ -97,11 +97,9 @@ export const SignIn = () => {
           <Button
             appearance="ghost"
             className={styles.passwordButton}
-            onClick={() => setShowPassword((p) => !p)}
+            onClick={() => setShowPassword(!showPassword)}
           >
-            <div className={styles.icon}>
-              {showPassword ? <FaEye size={16} /> : <FaEyeSlash size={16} />}
-            </div>
+            {showPassword ? <FaEye size={16} /> : <FaEyeSlash size={16} />}
           </Button>
         </div>
 
